@@ -9,9 +9,22 @@ async function buildMenus() {
   chrome.contextMenus.create({ id: 'sep', parentId: 'root', type: 'separator', contexts: ['selection'] });
   for (const p of PLATFORMS) chrome.contextMenus.create({ id: 'p:' + p.id, parentId: 'root', title: p.name, contexts: ['selection'] });
 }
-chrome.runtime.onInstalled.addListener(() => { buildMenus(); });
-chrome.runtime.onStartup.addListener(() => { buildMenus(); });
-chrome.storage.onChanged.addListener((c, area) => { if (area === 'sync' && c.bundles) buildMenus(); });
+chrome.runtime.onInstalled.addListener(() => { buildMenus(); refreshIconCache(); });
+chrome.runtime.onStartup.addListener(() => { buildMenus(); refreshIconCache(); });
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area !== 'sync') return;
+  if (c.bundles) buildMenus();
+  if (c.atsUrl) refreshIconCache();
+});
+// After a page has loaded on one of the platforms (or your ATS), Chrome may have its logo now: check again.
+let iconTimer;
+chrome.tabs.onUpdated.addListener(async (_id, info, tab) => {
+  if (info.status !== 'complete' || !/^https?:/.test(tab.url || '')) return;
+  const s = await getSettings();
+  const host = new URL(tab.url).host;
+  if (!PLATFORMS.some(p => { const site = siteOf(p, s); return site && new URL(site).host === host; })) return;
+  clearTimeout(iconTimer); iconTimer = setTimeout(refreshIconCache, 1500);
+});
 
 chrome.contextMenus.onClicked.addListener((info) => {
   const term = (info.selectionText || '').trim(); if (!term) return;
@@ -53,6 +66,7 @@ chrome.runtime.onMessage.addListener((m, _s, reply) => {
   if (m.type === 'bundle') openBundle(m.id, m.term).then(() => reply(true));
   else if (m.type === 'platform') openPlatform(m.id, m.term, true).then(() => reply(true));
   else if (m.type === 'atsSetup') openAtsSetup().then(() => reply(true));
+  else if (m.type === 'refreshIcons') refreshIconCache().then(() => reply(true));
   else return false;
   return true;
 });

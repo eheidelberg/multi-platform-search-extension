@@ -17,7 +17,10 @@ h1{margin:0;font-size:17px;font-weight:650;color:var(--c);text-shadow:0 0 8px rg
 .grp h2{margin:0 0 5px 2px;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--m);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--t);font:inherit;font-size:12px;cursor:pointer;transition:.12s}
-.chip i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(0,255,255,.12);color:var(--c);font-size:9px;font-weight:700}
+.chip .ico{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(0,255,255,.12);color:var(--c);font-size:9px;font-weight:700}
+.chip .ico.logo{background:#eef4f6}
+.chip .ico.logo img{width:13px;height:13px;display:block}
+.badge{position:absolute;right:-3px;bottom:-3px;min-width:10px;height:10px;padding:0 2px;border-radius:5px;background:var(--c);color:#06121a;font:700 7px/10px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 1.5px var(--card)}
 .chip:hover,.chip.def{border-color:var(--c);box-shadow:0 0 8px rgba(0,255,255,.3)}
 footer{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);text-align:right;font-size:11px;color:var(--m)}
 footer a{color:var(--t)}
@@ -35,7 +38,7 @@ footer{display:flex;align-items:center;justify-content:flex-end;gap:6px}
 footer img{height:15px;display:block}
 
 .chip.setup{border-style:dashed;color:var(--m)}
-.chip.setup i{background:rgba(138,151,163,.15);color:var(--m)}
+.chip.setup .ico{background:rgba(138,151,163,.15);color:var(--m)}
 
 .dlg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(6,8,10,.72);backdrop-filter:blur(2px)}
 .dlg[hidden]{display:none}

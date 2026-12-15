@@ -9,7 +9,8 @@
     "scripting",
     "contextMenus",
     "tabGroups",
-    "storage"
+    "storage",
+    "favicon"
   ],
   "background": {
     "service_worker": "background.js"
@@ -65,6 +66,19 @@
         "content.js"
       ],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "_favicon/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "extension_ids": [
+        "*"
+      ]
     }
   ]
 }

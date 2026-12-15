@@ -8,11 +8,12 @@ Runs locally in your browser. No account, no server, no tracking.
 
 ## What it does
 
-- **Floating toolbar.** Select a name on any page and the search options appear right next to it. One click on **★ Check all** opens a set of searches in one tab group, named after the person.
+- **Floating toolbar.** Select a name on any page and the search options appear right next to it. One click on **★ Check all** opens every platform at once, in one tab group named after the person.
 - **Right-click menu.** Right-click selected text and choose *Search "Jane Doe"* to pick a bundle or a single platform.
 - **Popup.** Click the extension icon (or press Alt+Shift+X). The selected text, or the name of the LinkedIn profile you have open, is already filled in. Press Enter to run the default search.
 - **Email detection.** Select an email address and the main button changes to **@ Verify email** (Hunter).
 - **ATS check.** Search the name in your own Applicant Tracking System, to see right away if someone is already in your database. Set it up once in the settings, see below.
+- **Logos.** Each button shows the site's own logo (favicon), taken from Chrome's local favicon cache. A site you have never visited shows a short text label until you do. LinkedIn Recruiter has a small R on the LinkedIn logo.
 - **Keyboard shortcuts.** Alt+Shift+X opens the popup, Alt+Shift+R runs Check all on the selected text, Alt+Shift+F turns the floating toolbar on or off.
 
 <img src="./docs/popup.png" alt="Popup with all platforms" width="320" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-all.png" alt="Floating toolbar with all platforms" width="55%" />
@@ -31,7 +32,11 @@ Runs locally in your browser. No account, no server, no tracking.
 
 Some platforms only show results when you are logged in, for example LinkedIn Recruiter and GitLab.
 
-**Check all** opens LinkedIn, LinkedIn Recruiter, your ATS (once set up), GitHub, ArtStation and Google + Games. You can change this in the settings.
+**Check all** opens every platform at once (13 tabs, 14 with your ATS). Email verifier is only included when you search an email address, and ATS check only once your ATS is set up. Want a smaller set as well? Add a bundle in the settings under *Advanced*, for example:
+
+```json
+{ "id": "quick", "name": "Quick check", "platforms": ["linkedin", "liRecruiter", "ats", "github"] }
+```
 
 ## Setting up the ATS check
 
@@ -68,11 +73,11 @@ All searches live in `platforms.js`. Adding a platform is one line:
 { id: 'stackoverflow', name: 'Stack Overflow', group: 'Code & Data', icon: 'SO', url: 'https://stackoverflow.com/users?tab=Reputation&search={q}' },
 ```
 
-`{q}` is replaced by the search term. Reload the extension on `chrome://extensions/` and the new platform shows up in the popup, the floating toolbar and the right-click menu. To add it to **Check all**, add its `id` to `DEFAULT_BUNDLES`, or edit the bundles in the settings under *Advanced*.
+`{q}` is replaced by the search term. Reload the extension on `chrome://extensions/` and the new platform shows up in the popup, the floating toolbar and the right-click menu. **Check all** picks it up automatically.
 
 ## Privacy
 
-The extension has no backend. It only opens search pages in new tabs. Your ATS URL and settings are stored with `chrome.storage.sync` in your own Chrome profile. The floating toolbar runs on every page so it can show up when you select text, but it does not read or send anything until you click a button.
+The extension has no backend. It only opens search pages in new tabs. The logos come from Chrome's own favicon cache on your computer: no logo files are included and nothing is downloaded for them. Your ATS URL and settings are stored with `chrome.storage.sync` in your own Chrome profile. The floating toolbar runs on every page so it can show up when you select text, but it does not read or send anything until you click a button.
 
 ## Version history
 
@@ -82,6 +87,8 @@ The extension has no backend. It only opens search pages in new tabs. Your ATS U
 - Added Substack, GitLab, Bitbucket, Kaggle, Behance and Dribbble
 - Added ATS check: connect your own ATS once, with a setup guide when it is not connected yet
 - Email addresses are detected automatically and go to Hunter
+- Site logos on all buttons, from Chrome's local favicon cache
+- Check all opens every platform, Email verifier only for an email address
 - Removed Steam and MobyGames
 
 ### Version 1.4 (not released separately)

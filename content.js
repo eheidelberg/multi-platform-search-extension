@@ -3,10 +3,12 @@
   if (window.__mpsToolbar || !/^https?:$/.test(location.protocol)) return;
   window.__mpsToolbar = true;
   const QUICK = ['linkedin', 'liRecruiter', 'ats', 'github', 'artstation', 'google'];
-  let enabled = true, atsUrl = '', host, root, pill, timer, current = '';
+  let enabled = true, atsUrl = '', iconOk = {}, host, root, pill, timer, current = '';
 
   chrome.storage.sync.get({ floatingToolbar: true, atsUrl: '' }, (s) => { enabled = s.floatingToolbar !== false; atsUrl = s.atsUrl || ''; });
+  chrome.storage.local.get({ iconOk: {} }, (l) => { iconOk = l.iconOk || {}; });
   chrome.storage.onChanged.addListener((c, a) => {
+    if (a === 'local' && c.iconOk) iconOk = c.iconOk.newValue || {};
     if (a !== 'sync') return;
     if (c.floatingToolbar) { enabled = c.floatingToolbar.newValue !== false; if (!enabled) hide(); }
     if (c.atsUrl) atsUrl = c.atsUrl.newValue || '';
@@ -20,6 +22,12 @@
   .main:hover{filter:brightness(1.1)}
   .ic{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:999px;background:rgba(0,255,255,.12);color:#00ffff;font-size:10px;font-weight:700}
   .ic:hover{background:rgba(0,255,255,.28);box-shadow:0 0 8px rgba(0,255,255,.4)}
+  .ic .ico:not(.logo){display:contents}
+  .ic:has(.logo){padding:0;width:24px;background:#eef4f6}
+  .ic:has(.logo):hover{background:#fff;box-shadow:0 0 8px rgba(0,255,255,.6)}
+  .logo{position:relative;display:inline-grid;place-items:center;width:24px;height:24px}
+  .logo img{width:15px;height:15px;display:block}
+  .badge{position:absolute;right:-3px;bottom:-3px;min-width:11px;height:11px;padding:0 2px;border-radius:6px;background:#00ffff;color:#06121a;font:700 8px/11px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 1.5px #121418}
   .more{width:100%;display:none;flex-wrap:wrap;gap:4px;padding:4px 2px 2px;border-top:1px solid #2a2f38;margin-top:2px}
   .open .more{display:flex}
   .chip{padding:4px 8px;border-radius:999px;border:1px solid #2a2f38;background:#1b1e24;font-size:11px}
@@ -44,7 +52,7 @@
     const email = EMAIL_RE.test(term);
     let h = email ? `<button class="main" data-p="hunter">@ Verify email</button><button class="ic" data-b="all" title="Check all">★</button>`
                   : `<button class="main" data-b="all">★ Check all</button>`;
-    h += QUICK.map(id => `<button class="ic" data-p="${id}" title="${P(id).name}">${P(id).icon}</button>`).join('');
+    h += QUICK.map(id => `<button class="ic" data-p="${id}" title="${P(id).name}">${iconHtml(P(id), { atsUrl }, iconOk)}</button>`).join('');
     h += `<button class="ic" data-more title="All platforms">⋯</button><div class="more">`;
     h += PLATFORMS.map(p => `<button class="chip" data-p="${p.id}">${p.name}</button>`).join('') + '</div>';
     h += `<div class="note"><b>No ATS set up yet.</b> Add the search URL of your own ATS once in the settings, then ATS check searches your own database.<br><button class="main" data-atssetup>Set up ATS</button></div>`;

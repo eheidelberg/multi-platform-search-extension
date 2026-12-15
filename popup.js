@@ -1,5 +1,5 @@
 const $q = document.getElementById('q'), $hint = document.getElementById('hint');
-let settings = DEFAULT_SETTINGS;
+let settings = DEFAULT_SETTINGS, iconOk = {};
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -8,8 +8,7 @@ function render() {
   for (const b of settings.bundles) {
     const btn = el('button', 'bundle', b.name);
     btn.dataset.bundle = b.id;
-    const n = b.platforms.filter(id => id !== 'ats' || atsTemplate(settings)).length;
-    btn.append(el('small', null, n + ' tabs'));
+    btn.append(el('small'));
     btn.onclick = () => runBundle(b.id);
     $b.append(btn);
   }
@@ -20,7 +19,8 @@ function render() {
     const chips = el('div', 'chips');
     for (const p of ps) {
       const c = el('button', 'chip'); c.dataset.id = p.id; c.title = p.name;
-      c.append(el('i', null, p.icon), document.createTextNode(p.name));
+      c.insertAdjacentHTML('beforeend', iconHtml(p, settings, iconOk));
+      c.append(document.createTextNode(p.name));
       if (p.id === 'ats' && !atsTemplate(settings)) { c.classList.add('setup'); c.title = 'Not set up yet: click to see how'; }
       c.onclick = (e) => go(p.id, e);
       chips.append(c);
@@ -33,6 +33,10 @@ function term() { return $q.value.trim(); }
 function defaultBundle() { return settings.bundles[0]; }
 function update() {
   const t = term(), email = routeDefault(t);
+  document.querySelectorAll('.bundle[data-bundle]').forEach(btn => {
+    const b = settings.bundles.find(x => x.id === btn.dataset.bundle);
+    if (b) btn.querySelector('small').textContent = bundleTargets(b, t, settings).length + ' tabs';
+  });
   document.querySelectorAll('.def').forEach(e => e.classList.remove('def'));
   if (!t) { $hint.textContent = 'Type or select text on the page · Enter runs the default'; return; }
   if (email) { document.querySelector('.chip[data-id="hunter"]')?.classList.add('def'); $hint.innerHTML = 'Email detected · Enter → <b>Email verifier</b>'; }
@@ -63,7 +67,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !documen
 
 (async () => {
   settings = await getSettings();
+  ({ iconOk } = await chrome.storage.local.get({ iconOk: {} }));
   render();
+  // Logos: re-check in the background and redraw when something changed.
+  chrome.storage.onChanged.addListener((c, a) => { if (a === 'local' && c.iconOk) { iconOk = c.iconOk.newValue || {}; render(); } });
+  chrome.runtime.sendMessage({ type: 'refreshIcons' });
   const ft = document.getElementById('ft');
   ft.checked = settings.floatingToolbar !== false;
   ft.onchange = () => chrome.storage.sync.set({ floatingToolbar: ft.checked });
