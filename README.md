@@ -24,15 +24,15 @@ Runs locally in your browser. No account, no server, no tracking.
 |---|---|
 | People | LinkedIn, LinkedIn Recruiter, X, Medium, Substack |
 | Code & Data | GitHub, GitLab, Kaggle\* |
-| Design & Portfolio | Behance, Dribbble\*, ArtStation |
+| Design & Portfolio | Behance, ArtStation |
 | ATS | ATS check (your own ATS) |
 | Other | Google + Games, Email verifier (Hunter) |
 
-\* Kaggle and Dribbble have no public people search, so these buttons run a Google search on that site (for example `site:kaggle.com "Jane Doe"`).
+\* Kaggle has no public people search, so this button runs a Google search on that site (`site:kaggle.com "Jane Doe"`).
 
 Some platforms only show results when you are logged in, for example LinkedIn Recruiter and GitLab.
 
-**Check all** opens every platform at once (12 tabs, 13 with your ATS). Email verifier is only included when you search an email address, and ATS check only once your ATS is set up. Want a smaller set as well? Add a bundle in the settings under *Advanced*, for example:
+**Check all** opens every platform at once (11 tabs, 12 with your ATS). Email verifier is only included when you search an email address, and ATS check only once your ATS is set up. Want a smaller set as well? Add a bundle in the settings under *Advanced*, for example:
 
 ```json
 { "id": "quick", "name": "Quick check", "platforms": ["linkedin", "liRecruiter", "ats", "github"] }
@@ -90,7 +90,7 @@ The extension has no backend. It only opens search pages in new tabs. The logos 
 ### Version 2.0
 - Complete rebuild: floating toolbar on text selection, right-click menu, tab groups, keyboard shortcuts and a settings page
 - All searches in one list (`platforms.js`)
-- Added Substack, GitLab, Kaggle, Behance and Dribbble
+- Added Substack, GitLab, Kaggle and Behance
 - Added ATS check: connect your own ATS once, with a setup guide when it is not connected yet
 - Email addresses are detected automatically and go to Hunter
 - Removed Steam and MobyGames

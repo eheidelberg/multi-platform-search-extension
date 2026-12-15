@@ -9,10 +9,9 @@ const PLATFORMS = [
   { id: 'substack',    name: 'Substack',           group: 'People',             icon: 'Ss', site: 'https://substack.com/', url: 'https://substack.com/search/{q}?searching=profile' },
   { id: 'github',      name: 'GitHub',             group: 'Code & Data',        icon: 'GH', site: 'https://github.com/', url: 'https://github.com/search?type=Users&q={q}' },
   { id: 'gitlab',      name: 'GitLab',             group: 'Code & Data',        icon: 'GL', site: 'https://gitlab.com/', url: 'https://gitlab.com/search?scope=users&search={q}' },
-  // Kaggle and Dribbble have no public people search, so these use a Google site search.
+  // Kaggle has no public people search, so this uses a Google site search.
   { id: 'kaggle',      name: 'Kaggle',             group: 'Code & Data',        icon: 'K', site: 'https://www.kaggle.com/',  url: 'https://www.google.com/search?q=site%3Akaggle.com+%22{q}%22' },
   { id: 'behance',     name: 'Behance',            group: 'Design & Portfolio', icon: 'Bē', site: 'https://www.behance.net/', url: 'https://www.behance.net/search/users?search={q}' },
-  { id: 'dribbble',    name: 'Dribbble',           group: 'Design & Portfolio', icon: 'Dr', site: 'https://dribbble.com/', url: 'https://www.google.com/search?q=site%3Adribbble.com+%22{q}%22' },
   { id: 'artstation',  name: 'ArtStation',         group: 'Design & Portfolio', icon: 'AS', site: 'https://www.artstation.com/', url: 'https://www.artstation.com/search/artists?sort_by=followers&query={q}' },
   // Your own ATS. The URL comes from the settings page (atsUrl), so nothing client-specific lives in the code.
   { id: 'ats',         name: 'ATS check',          group: 'ATS',                icon: 'ATS', url: null },
