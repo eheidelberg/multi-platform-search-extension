@@ -2,7 +2,7 @@
 (() => {
   if (window.__mpsToolbar || !/^https?:$/.test(location.protocol)) return;
   window.__mpsToolbar = true;
-  const QUICK = ['linkedin', 'liRecruiter', 'ats', 'github', 'mobygames', 'google'];
+  const QUICK = ['linkedin', 'liRecruiter', 'ats', 'github', 'artstation', 'google'];
   let enabled = true, atsUrl = '', host, root, pill, timer, current = '';
 
   chrome.storage.sync.get({ floatingToolbar: true, atsUrl: '' }, (s) => { enabled = s.floatingToolbar !== false; atsUrl = s.atsUrl || ''; });

@@ -13,7 +13,7 @@ const PLATFORMS = [
   { id: 'kaggle',      name: 'Kaggle',             group: 'Code & Data',        icon: 'K',  url: 'https://www.google.com/search?q=site%3Akaggle.com+%22{q}%22' },
   { id: 'behance',     name: 'Behance',            group: 'Design & Portfolio', icon: 'Bē', url: 'https://www.behance.net/search/users?search={q}' },
   { id: 'dribbble',    name: 'Dribbble',           group: 'Design & Portfolio', icon: 'Dr', url: 'https://www.google.com/search?q=site%3Adribbble.com+%22{q}%22' },
-  { id: 'mobygames',   name: 'MobyGames',          group: 'Design & Portfolio', icon: 'MG', url: 'https://www.mobygames.com/search/quick?q={q}' },
+  { id: 'artstation',  name: 'ArtStation',         group: 'Design & Portfolio', icon: 'AS', url: 'https://www.artstation.com/search/artists?sort_by=followers&query={q}' },
   // Your own ATS. The URL comes from the settings page (atsUrl), so nothing client-specific lives in the code.
   { id: 'ats',         name: 'ATS check',          group: 'ATS',                icon: 'AT', url: null },
   { id: 'google',      name: 'Google + Games',     group: 'Other',              icon: 'G',  url: 'https://www.google.com/search?q="{q}"+(game+OR+games+OR+gaming)' },
@@ -22,7 +22,7 @@ const PLATFORMS = [
 const GROUPS = ['People', 'Code & Data', 'Design & Portfolio', 'ATS', 'Other'];
 const DEFAULT_BUNDLES = [
   // 'ats' is skipped automatically until you have set up your ATS.
-  { id: 'all', name: 'Check all', platforms: ['linkedin', 'liRecruiter', 'ats', 'github', 'mobygames', 'google'] },
+  { id: 'all', name: 'Check all', platforms: ['linkedin', 'liRecruiter', 'ats', 'github', 'artstation', 'google'] },
 ];
 const DEFAULT_SETTINGS = { atsUrl: '', bundles: DEFAULT_BUNDLES, floatingToolbar: true };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

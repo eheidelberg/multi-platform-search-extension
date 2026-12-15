@@ -23,7 +23,7 @@ Runs locally in your browser. No account, no server, no tracking.
 |---|---|
 | People | LinkedIn, LinkedIn Recruiter, X, Medium, Substack |
 | Code & Data | GitHub, GitLab, Bitbucket\*, Kaggle\* |
-| Design & Portfolio | Behance, Dribbble\*, MobyGames |
+| Design & Portfolio | Behance, Dribbble\*, ArtStation |
 | ATS | ATS check (your own ATS) |
 | Other | Google + Games, Email verifier (Hunter) |
 
@@ -31,7 +31,7 @@ Runs locally in your browser. No account, no server, no tracking.
 
 Some platforms only show results when you are logged in, for example LinkedIn Recruiter and GitLab.
 
-**Check all** opens LinkedIn, LinkedIn Recruiter, your ATS (once set up), GitHub, MobyGames and Google + Games. You can change this in the settings.
+**Check all** opens LinkedIn, LinkedIn Recruiter, your ATS (once set up), GitHub, ArtStation and Google + Games. You can change this in the settings.
 
 ## Setting up the ATS check
 
@@ -82,7 +82,7 @@ The extension has no backend. It only opens search pages in new tabs. Your ATS U
 - Added Substack, GitLab, Bitbucket, Kaggle, Behance and Dribbble
 - Added ATS check: connect your own ATS once, with a setup guide when it is not connected yet
 - Email addresses are detected automatically and go to Hunter
-- Removed Steam and ArtStation
+- Removed Steam and MobyGames
 
 ### Version 1.4 (not released separately)
 - Added LinkedIn Recruiter, X, Medium, Steam and an email verifier (Hunter)
