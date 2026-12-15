@@ -1,63 +1,105 @@
-## Version 1.3
-- Improved design/layout
-- Corrected the Behance search functionality
+# Multi-Platform Search
 
-<img src="./screenshot2.png" alt="Extension Screenshot" width="50%" />
+A Chrome extension for recruiters and sourcers. Select a name, handle or email on any web page and search it on LinkedIn, GitHub, GitLab, Substack, Behance, your own ATS and more in one click.
 
-## Version 1.2
+Runs locally in your browser. No account, no server, no tracking.
 
-### What's New in Version 1.2
+<img src="./docs/floating-toolbar.png" alt="Floating toolbar next to a selected name" width="75%" />
 
-#### Added
-- Google search is now supported with adjustable Boolean search queries.
+## What it does
 
-#### Changed
-- Updated some of the URLs for better search results.
-- Changed layout for better scalability when adding more sources.
-- Updated icon for visibility during the extension loading process.
+- **Floating toolbar.** Select a name on any page and the search options appear right next to it. One click on **★ Check all** opens a set of searches in one tab group, named after the person.
+- **Right-click menu.** Right-click selected text and choose *Search "Jane Doe"* to pick a bundle or a single platform.
+- **Popup.** Click the extension icon (or press Alt+Shift+X). The selected text, or the name of the LinkedIn profile you have open, is already filled in. Press Enter to run the default search.
+- **Email detection.** Select an email address and the main button changes to **@ Verify email** (Hunter).
+- **ATS check.** Search the name in your own Applicant Tracking System, to see right away if someone is already in your database. Set it up once in the settings, see below.
+- **Keyboard shortcuts.** Alt+Shift+X opens the popup, Alt+Shift+R runs Check all on the selected text, Alt+Shift+F turns the floating toolbar on or off.
 
+<img src="./docs/popup.png" alt="Popup with all platforms" width="320" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-all.png" alt="Floating toolbar with all platforms" width="55%" />
 
+## Supported platforms
 
-## Version 1.0
-# Multi-Platform Search Extension
-Fully created with the help of GPT4.
+| Group | Platforms |
+|---|---|
+| People | LinkedIn, LinkedIn Recruiter, X, Medium, Substack |
+| Code & Data | GitHub, GitLab, Bitbucket\*, Kaggle\* |
+| Design & Portfolio | Behance, Dribbble\*, MobyGames |
+| ATS | ATS check (your own ATS) |
+| Other | Google + Games, Email verifier (Hunter) |
 
-The Multi-Platform Search Extension is a Chrome extension that allows you to easily search for any selected text on the supported platforms, including LinkedIn Recruiter, which typically/sometimes prevents JavaScript bookmarklets from functioning. The extension is designed to bypass these restrictions and provide a seamless search experience across multiple platforms.
+\* Bitbucket, Kaggle and Dribbble have no public people search, so these buttons run a Google search on that site (for example `site:kaggle.com "Jane Doe"`).
 
-This extension can be easily customized to add any source you want, as long as you know the specific search URL for that platform.
+Some platforms only show results when you are logged in, for example LinkedIn Recruiter and GitLab.
 
-## Features
+**Check all** opens LinkedIn, LinkedIn Recruiter, your ATS (once set up), GitHub, MobyGames and Google + Games. You can change this in the settings.
 
-- Search for selected text on multiple platforms
-- Bypass restrictions that prevent JavaScript bookmarklets from working on LinkedIn Recruiter
-- Easily customizable to add any additional source with its specific search URL
+## Setting up the ATS check
 
-## How to Use
+Until you connect your ATS, clicking **ATS check** shows what to do instead of opening an empty search.
 
-Install the extension on your Chrome browser. If you have the source files, you can load the extension as an "Unpacked extension" by following these steps:
+<img src="./docs/ats-dialog.png" alt="ATS setup dialog in the popup" width="320" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-ats.png" alt="ATS notice in the floating toolbar" width="55%" />
 
-- Save the files in a zip folder on your PC by clicking on the drop down menu from the Code button at the top right hand corner of this page
-- Open the Chrome browser and navigate to chrome://extensions/
-- Enable "Developer mode" by clicking the toggle switch in the top right corner
-- Click on the "Load unpacked" button, then navigate to the folder containing the extension's source files and select it.
-- Once the extension is installed, you will see its icon in the Chrome browser's toolbar.
+1. Open your ATS and search for any candidate, for example *Jane Doe*.
+2. Copy the full URL from the address bar.
+3. Open the extension settings (⚙ in the popup, or **Set up ATS**), paste the URL and replace the name with `{q}`.
+4. Click **Test with "Jane Doe"** to check it, then **Save**.
 
-When you find text on a webpage that you want to search for on one of the supported platforms, simply highlight the text by clicking and dragging your cursor over it.
+```
+https://your-ats.example.com/candidates?search={q}
+```
 
-Click the extension's icon in the toolbar to open the popup. The popup will display buttons for each supported platform.
+Without `{q}`, the search term is added to the end of the URL. This works with any ATS that puts the search term in the URL. You need to be logged in to your ATS in the same browser. The URL is stored in your own Chrome profile only.
 
-Choose the platform you want to search the selected text on by clicking the corresponding button in the popup. For example, if you want to search the selected text on LinkedIn, click the "Search on LinkedIn" button.
+<img src="./docs/settings.png" alt="Settings page" width="60%" />
 
-The search results for the selected text on the chosen platform will open in a new window. You can then browse the search results to find the information you need.
+## Installation
 
+1. Download this repository: **Code → Download ZIP**, and unzip it.
+2. Open `chrome://extensions/` in Chrome.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the unzipped folder.
+5. Pin the extension to your toolbar. Reload pages that were already open, so the floating toolbar works there too.
 
-## Customization
+## Adding a platform
 
-To add a new source to the extension, follow these steps:
+All searches live in `platforms.js`. Adding a platform is one line:
 
-1. Find the specific search URL for the platform you want to add.
-2. Modify the `popup.js` file to include a new case in the switch statement for the new platform, using the search URL you found.
-3. Update the `popup.html` file to include a new button for the added platform.
-4. Update the event listener in the `popup.js` file to handle the new button's click event.
+```js
+{ id: 'stackoverflow', name: 'Stack Overflow', group: 'Code & Data', icon: 'SO', url: 'https://stackoverflow.com/users?tab=Reputation&search={q}' },
+```
 
-Feel free to customize the extension to suit your specific needs and preferences. Please share and open source if you added more functionality!
+`{q}` is replaced by the search term. Reload the extension on `chrome://extensions/` and the new platform shows up in the popup, the floating toolbar and the right-click menu. To add it to **Check all**, add its `id` to `DEFAULT_BUNDLES`, or edit the bundles in the settings under *Advanced*.
+
+## Privacy
+
+The extension has no backend. It only opens search pages in new tabs. Your ATS URL and settings are stored with `chrome.storage.sync` in your own Chrome profile. The floating toolbar runs on every page so it can show up when you select text, but it does not read or send anything until you click a button.
+
+## Version history
+
+### Version 2.0
+- Complete rebuild: floating toolbar on text selection, right-click menu, tab groups, keyboard shortcuts and a settings page
+- All searches in one list (`platforms.js`)
+- Added Substack, GitLab, Bitbucket, Kaggle, Behance and Dribbble
+- Added ATS check: connect your own ATS once, with a setup guide when it is not connected yet
+- Email addresses are detected automatically and go to Hunter
+- Removed Steam and ArtStation
+
+### Version 1.4 (not released separately)
+- Added LinkedIn Recruiter, X, Medium, Steam and an email verifier (Hunter)
+- Google search with a gaming Boolean: `"name" (game OR games OR gaming)`
+- Removed Behance (back in 2.0)
+
+### Version 1.3
+- Improved design and layout
+- Fixed the Behance search
+
+### Version 1.2
+- Google search with adjustable Boolean search queries
+- Updated search URLs, layout and icon
+
+### Version 1.0
+- First version: search selected text on several platforms from the popup, also on LinkedIn Recruiter, where bookmarklets do not always work
+
+---
+
+Powered by [Aanwerven](https://aanwerven.nl)
