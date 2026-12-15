@@ -52,3 +52,18 @@ footer img{height:15px;display:block}
 .ghost{flex:1;padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--m);font:inherit;cursor:pointer}
 .ghost:hover{color:var(--t);border-color:var(--m)}
 code{padding:1px 4px;border-radius:4px;background:rgba(0,255,255,.1);color:var(--c);font:11px ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* Compact layout: fits Chrome's popup (max 800x600) without a scrollbar */
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+html,body{scrollbar-width:none}
+body{width:480px;padding:12px 14px}
+header{margin-bottom:8px}
+#q{padding:8px 11px}
+#hint{margin:4px 2px 6px}
+#bundles{margin-bottom:9px}
+.bundle{padding:7px 8px}
+.grp{margin-bottom:6px}
+.grp h2{margin:0 0 4px 2px}
+.chips{gap:4px}
+.chip{gap:5px;padding:3px 8px 3px 3px;font-size:11.5px}
+footer{margin-top:6px;padding-top:6px}
