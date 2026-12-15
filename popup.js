@@ -1,5 +1,5 @@
 const $q = document.getElementById('q'), $hint = document.getElementById('hint');
-let settings = DEFAULT_SETTINGS, iconOk = {};
+let settings = DEFAULT_SETTINGS, iconData = {};
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -19,7 +19,7 @@ function render() {
     const chips = el('div', 'chips');
     for (const p of ps) {
       const c = el('button', 'chip'); c.dataset.id = p.id; c.title = p.name;
-      c.insertAdjacentHTML('beforeend', iconHtml(p, settings, iconOk));
+      c.insertAdjacentHTML('beforeend', iconHtml(p, settings, iconData));
       c.append(document.createTextNode(p.name));
       if (p.id === 'ats' && !atsTemplate(settings)) { c.classList.add('setup'); c.title = 'Not set up yet: click to see how'; }
       c.onclick = (e) => go(p.id, e);
@@ -67,10 +67,10 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !documen
 
 (async () => {
   settings = await getSettings();
-  ({ iconOk } = await chrome.storage.local.get({ iconOk: {} }));
+  ({ iconData } = await chrome.storage.local.get({ iconData: {} }));
   render();
   // Logos: re-check in the background and redraw when something changed.
-  chrome.storage.onChanged.addListener((c, a) => { if (a === 'local' && c.iconOk) { iconOk = c.iconOk.newValue || {}; render(); } });
+  chrome.storage.onChanged.addListener((c, a) => { if (a === 'local' && c.iconData) { iconData = c.iconData.newValue || {}; render(); } });
   chrome.runtime.sendMessage({ type: 'refreshIcons' });
   const ft = document.getElementById('ft');
   ft.checked = settings.floatingToolbar !== false;

@@ -77,9 +77,13 @@ All searches live in `platforms.js`. Adding a platform is one line:
 
 ## Privacy
 
-The extension has no backend. It only opens search pages in new tabs. The logos come from Chrome's own favicon cache on your computer: no logo files are included and nothing is downloaded for them. Your ATS URL and settings are stored with `chrome.storage.sync` in your own Chrome profile. The floating toolbar runs on every page so it can show up when you select text, but it does not read or send anything until you click a button.
+The extension has no backend. It only opens search pages in new tabs. The logos come from Chrome's own favicon cache on your computer: no logo files are included and nothing is downloaded for them. Only the extension itself reads that cache: web pages cannot use the extension to find out which sites you have visited. Your ATS URL and settings are stored with `chrome.storage.sync` in your own Chrome profile. The floating toolbar runs on every page so it can show up when you select text, but it does not read or send anything until you click a button.
 
 ## Version history
+
+### Version 2.2
+- Security fix: web pages can no longer read Chrome's favicon cache through the extension (which could reveal which sites you have visited). The logos now stay inside the extension
+- Removed Bitbucket and Dribbble
 
 ### Version 2.1
 - Site logos on all buttons, from Chrome's local favicon cache

@@ -3,12 +3,12 @@
   if (window.__mpsToolbar || !/^https?:$/.test(location.protocol)) return;
   window.__mpsToolbar = true;
   const QUICK = ['linkedin', 'liRecruiter', 'ats', 'github', 'artstation', 'google'];
-  let enabled = true, atsUrl = '', iconOk = {}, host, root, pill, timer, current = '';
+  let enabled = true, atsUrl = '', iconData = {}, host, root, pill, timer, current = '';
 
   chrome.storage.sync.get({ floatingToolbar: true, atsUrl: '' }, (s) => { enabled = s.floatingToolbar !== false; atsUrl = s.atsUrl || ''; });
-  chrome.storage.local.get({ iconOk: {} }, (l) => { iconOk = l.iconOk || {}; });
+  chrome.storage.local.get({ iconData: {} }, (l) => { iconData = l.iconData || {}; });
   chrome.storage.onChanged.addListener((c, a) => {
-    if (a === 'local' && c.iconOk) iconOk = c.iconOk.newValue || {};
+    if (a === 'local' && c.iconData) iconData = c.iconData.newValue || {};
     if (a !== 'sync') return;
     if (c.floatingToolbar) { enabled = c.floatingToolbar.newValue !== false; if (!enabled) hide(); }
     if (c.atsUrl) atsUrl = c.atsUrl.newValue || '';
@@ -52,7 +52,7 @@
     const email = EMAIL_RE.test(term);
     let h = email ? `<button class="main" data-p="hunter">@ Verify email</button><button class="ic" data-b="all" title="Check all">★</button>`
                   : `<button class="main" data-b="all">★ Check all</button>`;
-    h += QUICK.map(id => `<button class="ic" data-p="${id}" title="${P(id).name}">${iconHtml(P(id), { atsUrl }, iconOk)}</button>`).join('');
+    h += QUICK.map(id => `<button class="ic" data-p="${id}" title="${P(id).name}">${iconHtml(P(id), { atsUrl }, iconData)}</button>`).join('');
     h += `<button class="ic" data-more title="All platforms">⋯</button><div class="more">`;
     h += PLATFORMS.map(p => `<button class="chip" data-p="${p.id}">${p.name}</button>`).join('') + '</div>';
     h += `<div class="note"><b>No ATS set up yet.</b> Add the search URL of your own ATS once in the settings, then ATS check searches your own database.<br><button class="main" data-atssetup>Set up ATS</button></div>`;

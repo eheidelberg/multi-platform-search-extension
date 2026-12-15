@@ -92,22 +92,30 @@ function faviconUrl(site) {
   u.searchParams.set('size', '32');
   return u.toString();
 }
-// HTML for an icon: the logo when Chrome has it (iconOk[id]), otherwise the text label.
-function iconHtml(p, s, iconOk) {
-  const site = siteOf(p, s);
+// HTML for an icon: the logo when Chrome has one (iconData[id], a data: URL), otherwise the text label.
+function iconHtml(p, s, iconData) {
   const badge = p.badge ? `<b class="badge">${p.badge}</b>` : '';
-  if (site && iconOk && iconOk[p.id]) return `<span class="ico logo"><img src="${faviconUrl(site)}" alt="">${badge}</span>`;
+  const src = iconData && iconData[p.id];
+  if (src && src.startsWith('data:image/')) return `<span class="ico logo"><img src="${src}" alt="">${badge}</span>`;
   return `<span class="ico">${p.icon}</span>`;
 }
-// Background only: checks which sites Chrome has a favicon for, by comparing each with Chrome's default icon.
+// Background only: reads the logos from Chrome's favicon cache and stores them as data: URLs.
+// Only the extension itself can read the cache (no web_accessible_resources), so web pages cannot use it to
+// find out which sites someone has visited. Sites without a cached favicon get no logo, just the text label.
 async function refreshIconCache() {
   try {
     const bytes = async (site) => new Uint8Array(await (await fetch(faviconUrl(site))).arrayBuffer());
+    const b64 = (u8) => { let s = ''; for (const x of u8) s += String.fromCharCode(x); return btoa(s); };
     const s = await getSettings();
     const def = await bytes('https://no-favicon.invalid/');
     const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
-    const iconOk = {};
-    for (const p of PLATFORMS) { const site = siteOf(p, s); if (site) iconOk[p.id] = !same(await bytes(site), def); }
-    await chrome.storage.local.set({ iconOk });
+    const iconData = {};
+    for (const p of PLATFORMS) {
+      const site = siteOf(p, s); if (!site) continue;
+      const b = await bytes(site);
+      if (!same(b, def)) iconData[p.id] = 'data:image/png;base64,' + b64(b);
+    }
+    await chrome.storage.local.set({ iconData });
+    await chrome.storage.local.remove('iconOk');
   } catch (e) { console.warn('Icon check failed', e); }
 }
