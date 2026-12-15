@@ -1,95 +1,27 @@
 <!DOCTYPE html>
-<html>
-<head>
-  <title>Multi-Platform Search</title>
-  <style>
-    body {
-      height: 100%;
-      overflow: hidden;
-      width: 350px;
-      margin: 0;
-      padding: 15px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-align: center;
-      background-color: #1e1e1e; /* Dark background */
-      color: #ffffff; /* White text */
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    h1 {
-      font-size: 24px;
-      margin-bottom: 10px;
-      color: #00ffff;
-      text-shadow: 0 0 5px #00ffff;
-    }
-
-    button {
-      font-size: 16px;
-      cursor: pointer;
-      background-color: #1e1e1e;
-      color: #00ffff;
-      border: 2px solid #00ffff;
-      padding: 8px 16px;
-      text-shadow: 0 0 5px #00ffff;
-      border-radius: 50px; /* Rounded buttons */
-      outline: none;
-      transition: background-color 0.3s, color 0.3s;
-      margin: 5px;
-      width: 150px; /* Set a fixed width for buttons */
-    }
-
-    button:hover {
-      background-color: #00ffff;
-      color: #1e1e1e;
-    }
-
-    #searchOptions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end; /* Align buttons to the right */
-      align-items: center;
-      gap: 10px;
-    }
-
-    .powered-by {
-      margin-top: 20px;
-      margin-bottom: 20px;
-      font-size: 12px;
-      color: #00ffff;
-      text-shadow: 0 0 3px #00ffff;
-    }
-
-    .powered-by a {
-      color: #00ffff; /* Cyan color for link */
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .powered-by a:hover {
-      text-decoration: underline;
-    }
-  </style>
-</head>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
 <body>
-  <h1>Multi-Platform Search</h1>
+  <header><h1>Multi-Platform Search</h1><div class="hr"><label class="sw" title="Alt+Shift+F"><input type="checkbox" id="ft"><span></span>Floating toolbar</label><a id="opts" title="Settings" href="#">⚙</a></div></header>
+  <input id="q" type="text" placeholder="Name, handle or email…" autocomplete="off" spellcheck="false">
+  <div id="hint"></div>
+  <div id="bundles"></div>
+  <div id="grid"></div>
+  <footer>Powered by <a href="https://aanwerven.nl" target="_blank" rel="noopener"><img src="aanwerven-logo.png" alt="Aanwerven"></a></footer>
 
-  <p>Select text and click a button to search on the corresponding platform:</p>
-
-  <div id="searchOptions">
-    <button id="searchLinkedin">Search on Linkedin</button>
-    <button id="searchGithub">Search on Github</button>
-    <button id="searchMobyGames">Search on MobyGames</button>
-    <button id="searchArtStation">Search on ArtStation</button>
-    <button id="searchGoogle">Search on Google</button>
-    <button id="searchBehance">Search on Behance</button>
+  <div id="atsDialog" class="dlg" hidden>
+    <div class="dlg-box" role="dialog" aria-labelledby="atsTitle">
+      <h3 id="atsTitle">Connect your ATS</h3>
+      <p>ATS check searches the selected name in your own Applicant Tracking System, so you see right away if someone is already in your database. It needs your ATS search URL first:</p>
+      <ol>
+        <li>Open your ATS and search for any candidate.</li>
+        <li>Copy the URL from the address bar.</li>
+        <li>Paste it in the settings and replace the name with <code>{q}</code>.</li>
+      </ol>
+      <p class="sub">Works with any ATS that puts the search term in the URL. Stays in your own browser.</p>
+      <div class="dlg-actions"><button class="bundle" id="atsGo">Open settings</button><button class="ghost" id="atsClose">Not now</button></div>
+    </div>
   </div>
 
-  <div class="powered-by">
-    Powered by <a href="http://www.absoluterecruiter.com" target="_blank">Absolute Recruiter</a>
-  </div>
-
+  <script src="platforms.js"></script>
   <script src="popup.js"></script>
-</body>
-</html>
+</body></html>

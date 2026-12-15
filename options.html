@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Multi-Platform Search · Settings</title><link rel="stylesheet" href="popup.css">
+<style>
+body{width:auto;max-width:600px;margin:24px auto;padding:0 18px 30px}
+h2{margin:26px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--m)}
+section{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+section.focus{border-color:var(--c);box-shadow:0 0 14px rgba(0,255,255,.25)}
+label{display:block;margin:10px 0 4px;color:var(--m)}
+input[type=text],textarea{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--t);font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{height:180px}
+ol{margin:6px 0;padding-left:18px}li{margin-bottom:4px}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px}.row .bundle{flex:0 0 auto;padding:8px 14px}
+.msg{font-size:12px}.ok{color:var(--c)}.err{color:#ff8a8a}
+.muted{color:var(--m);font-size:11px}
+.cb{display:flex;align-items:center;gap:8px;color:var(--t);margin:0}
+details summary{cursor:pointer;color:var(--m)}
+</style></head>
+<body>
+<header><h1>Multi-Platform Search · Settings</h1></header>
+
+<h2 id="ats">ATS check</h2>
+<section id="atsSection">
+  <p>Connect your own Applicant Tracking System, so <b>ATS check</b> shows right away if a candidate is already in your database.</p>
+  <ol>
+    <li>Open your ATS and search for any candidate, for example <i>Jane Doe</i>.</li>
+    <li>Copy the full URL from the address bar and paste it below.</li>
+    <li>Replace the name in the URL with <code>{q}</code>. Without <code>{q}</code>, the search term is added to the end.</li>
+  </ol>
+  <label for="atsUrl">ATS search URL</label>
+  <input id="atsUrl" type="text" placeholder="https://your-ats.example.com/candidates?search={q}" spellcheck="false">
+  <p class="muted">Works with any ATS that puts the search term in the URL. You need to be logged in to your ATS in this browser. The URL is stored in your own Chrome profile only.</p>
+  <div class="row"><button class="bundle" id="atsSave">Save</button><button class="bundle" id="atsTest">Test with "Jane Doe"</button><span id="atsMsg" class="msg"></span></div>
+</section>
+
+<h2>Display</h2>
+<section>
+  <label class="cb"><input type="checkbox" id="ft"> Show the floating toolbar when you select text (Alt+Shift+F)</label>
+</section>
+
+<h2>Advanced</h2>
+<section>
+  <details><summary>Search bundles</summary>
+    <label for="bundles">Bundles (JSON: [{"id", "name", "platforms": [ids]}])</label>
+    <textarea id="bundles" spellcheck="false"></textarea>
+    <p id="ids" class="muted"></p>
+    <div class="row"><button class="bundle" id="save">Save bundles</button><button class="bundle" id="reset">Restore defaults</button><span id="msg" class="msg"></span></div>
+  </details>
+</section>
+
+<footer>Powered by <a href="https://aanwerven.nl" target="_blank" rel="noopener"><img src="aanwerven-logo.png" alt="Aanwerven"></a></footer>
+<script src="platforms.js"></script><script src="options.js"></script></body></html>
