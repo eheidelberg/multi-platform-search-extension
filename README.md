@@ -81,14 +81,18 @@ The extension has no backend. It only opens search pages in new tabs. The logos 
 
 ## Version history
 
+### Version 2.1
+- Site logos on all buttons, from Chrome's local favicon cache
+- Check all opens every platform; Email verifier only for an email address
+- ATS check button labelled "ATS"
+- Popup fits Chrome's popup window without a scrollbar
+
 ### Version 2.0
 - Complete rebuild: floating toolbar on text selection, right-click menu, tab groups, keyboard shortcuts and a settings page
 - All searches in one list (`platforms.js`)
 - Added Substack, GitLab, Bitbucket, Kaggle, Behance and Dribbble
 - Added ATS check: connect your own ATS once, with a setup guide when it is not connected yet
 - Email addresses are detected automatically and go to Hunter
-- Site logos on all buttons, from Chrome's local favicon cache
-- Check all opens every platform, Email verifier only for an email address
 - Removed Steam and MobyGames
 
 ### Version 1.4 (not released separately)

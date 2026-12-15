@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Multi-Platform Search",
-  "version": "2.0",
+  "version": "2.1",
   "description": "Search a selected name, handle or email across LinkedIn, GitHub, portfolios, your own ATS and more in one click.",
   "permissions": [
     "activeTab",
