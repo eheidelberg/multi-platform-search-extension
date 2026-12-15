@@ -9,8 +9,7 @@ const PLATFORMS = [
   { id: 'substack',    name: 'Substack',           group: 'People',             icon: 'Ss', site: 'https://substack.com/', url: 'https://substack.com/search/{q}?searching=profile' },
   { id: 'github',      name: 'GitHub',             group: 'Code & Data',        icon: 'GH', site: 'https://github.com/', url: 'https://github.com/search?type=Users&q={q}' },
   { id: 'gitlab',      name: 'GitLab',             group: 'Code & Data',        icon: 'GL', site: 'https://gitlab.com/', url: 'https://gitlab.com/search?scope=users&search={q}' },
-  // Bitbucket, Kaggle and Dribbble have no public people search, so these use a Google site search.
-  { id: 'bitbucket',   name: 'Bitbucket',          group: 'Code & Data',        icon: 'BB', site: 'https://bitbucket.org/', url: 'https://www.google.com/search?q=site%3Abitbucket.org+%22{q}%22' },
+  // Kaggle and Dribbble have no public people search, so these use a Google site search.
   { id: 'kaggle',      name: 'Kaggle',             group: 'Code & Data',        icon: 'K', site: 'https://www.kaggle.com/',  url: 'https://www.google.com/search?q=site%3Akaggle.com+%22{q}%22' },
   { id: 'behance',     name: 'Behance',            group: 'Design & Portfolio', icon: 'Bē', site: 'https://www.behance.net/', url: 'https://www.behance.net/search/users?search={q}' },
   { id: 'dribbble',    name: 'Dribbble',           group: 'Design & Portfolio', icon: 'Dr', site: 'https://dribbble.com/', url: 'https://www.google.com/search?q=site%3Adribbble.com+%22{q}%22' },
