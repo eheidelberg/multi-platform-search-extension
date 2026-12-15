@@ -16,7 +16,7 @@ Runs locally in your browser. No account, no server, no tracking.
 - **Logos.** Each button shows the site's own logo (favicon), taken from Chrome's local favicon cache. A site you have never visited shows a short text label until you do. LinkedIn Recruiter has a small R on the LinkedIn logo.
 - **Keyboard shortcuts.** Alt+Shift+X opens the popup, Alt+Shift+R runs Check all on the selected text, Alt+Shift+F turns the floating toolbar on or off.
 
-<img src="./docs/popup.png" alt="Popup with all platforms" width="420" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-all.png" alt="Floating toolbar with all platforms" width="55%" />
+<img src="./docs/popup.png" alt="Popup with all platforms" width="340" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-all.png" alt="Floating toolbar with all platforms" width="55%" />
 
 ## Supported platforms
 
@@ -42,7 +42,7 @@ Some platforms only show results when you are logged in, for example LinkedIn Re
 
 Until you connect your ATS, clicking **ATS check** shows what to do instead of opening an empty search.
 
-<img src="./docs/ats-dialog.png" alt="ATS setup dialog in the popup" width="420" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-ats.png" alt="ATS notice in the floating toolbar" width="55%" />
+<img src="./docs/ats-dialog.png" alt="ATS setup dialog in the popup" width="340" />&nbsp;&nbsp;<img src="./docs/floating-toolbar-ats.png" alt="ATS notice in the floating toolbar" width="55%" />
 
 1. Open your ATS and search for any candidate, for example *Jane Doe*.
 2. Copy the full URL from the address bar.

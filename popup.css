@@ -1,6 +1,6 @@
 :root{--c:#00ffff;--bg:#121418;--card:#1b1e24;--line:#2a2f38;--t:#e8f4f6;--m:#8a97a3}
 *{box-sizing:border-box}
-body{width:520px;margin:0;padding:14px;background:var(--bg);color:var(--t);font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{width:400px;margin:0;padding:14px;background:var(--bg);color:var(--t);font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 h1{margin:0;font-size:17px;font-weight:650;color:var(--c);text-shadow:0 0 8px rgba(0,255,255,.55);letter-spacing:.3px}
 #opts{color:var(--m);text-decoration:none;font-size:16px}#opts:hover{color:var(--c)}
@@ -56,3 +56,13 @@ code{padding:1px 4px;border-radius:4px;background:rgba(0,255,255,.1);color:var(-
 /* No visible scrollbar in Chrome's popup */
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 html,body{scrollbar-width:none}
+/* Tighter spacing so the narrow popup fits Chrome's 600px height */
+body{padding:12px 14px}
+header{margin-bottom:8px}
+#hint{margin:4px 2px 6px}
+#bundles{margin-bottom:9px}
+.grp{margin-bottom:6px}
+.chips{gap:4px}
+footer{margin-top:6px;padding-top:6px}
+.bundle{padding:8px}
+.grp h2{margin-bottom:4px}
