@@ -16,7 +16,7 @@ const PLATFORMS = [
   { id: 'dribbble',    name: 'Dribbble',           group: 'Design & Portfolio', icon: 'Dr', site: 'https://dribbble.com/', url: 'https://www.google.com/search?q=site%3Adribbble.com+%22{q}%22' },
   { id: 'artstation',  name: 'ArtStation',         group: 'Design & Portfolio', icon: 'AS', site: 'https://www.artstation.com/', url: 'https://www.artstation.com/search/artists?sort_by=followers&query={q}' },
   // Your own ATS. The URL comes from the settings page (atsUrl), so nothing client-specific lives in the code.
-  { id: 'ats',         name: 'ATS check',          group: 'ATS',                icon: 'AT', url: null },
+  { id: 'ats',         name: 'ATS check',          group: 'ATS',                icon: 'ATS', url: null },
   { id: 'google',      name: 'Google + Games',     group: 'Other',              icon: 'G', site: 'https://www.google.com/',  url: 'https://www.google.com/search?q="{q}"+(game+OR+games+OR+gaming)' },
   { id: 'hunter',      name: 'Email verifier',     group: 'Other',              icon: '@', site: 'https://hunter.io/',  url: 'https://hunter.io/verify/{q}' },
 ];
