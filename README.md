@@ -81,6 +81,9 @@ The extension has no backend. It only opens search pages in new tabs. The logos 
 
 ## Version history
 
+### Version 2.3
+- Fixed the error "Cannot create item with duplicate id root" when the right-click menu was rebuilt by several events at once
+
 ### Version 2.2
 - Security fix: web pages can no longer read Chrome's favicon cache through the extension (which could reveal which sites you have visited). The logos now stay inside the extension
 - Removed Bitbucket and Dribbble

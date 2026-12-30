@@ -1,13 +1,21 @@
 importScripts('platforms.js');
 
 // Right-click menu on selected text: bundles first, then every platform.
-async function buildMenus() {
+// The menu can be rebuilt by several events at once (install, startup, settings change).
+// Builds run one after another, so an item id is never created twice ("duplicate id root").
+const ignoreError = () => void chrome.runtime.lastError;
+let menuQueue = Promise.resolve();
+function buildMenus() {
+  menuQueue = menuQueue.then(buildMenusNow, buildMenusNow);
+  return menuQueue;
+}
+async function buildMenusNow() {
   await chrome.contextMenus.removeAll();
   const s = await getSettings();
-  chrome.contextMenus.create({ id: 'root', title: 'Search "%s"', contexts: ['selection'] });
-  for (const b of s.bundles) chrome.contextMenus.create({ id: 'b:' + b.id, parentId: 'root', title: '★ ' + b.name, contexts: ['selection'] });
-  chrome.contextMenus.create({ id: 'sep', parentId: 'root', type: 'separator', contexts: ['selection'] });
-  for (const p of PLATFORMS) chrome.contextMenus.create({ id: 'p:' + p.id, parentId: 'root', title: p.name, contexts: ['selection'] });
+  chrome.contextMenus.create({ id: 'root', title: 'Search "%s"', contexts: ['selection'] }, ignoreError);
+  for (const b of s.bundles) chrome.contextMenus.create({ id: 'b:' + b.id, parentId: 'root', title: '★ ' + b.name, contexts: ['selection'] }, ignoreError);
+  chrome.contextMenus.create({ id: 'sep', parentId: 'root', type: 'separator', contexts: ['selection'] }, ignoreError);
+  for (const p of PLATFORMS) chrome.contextMenus.create({ id: 'p:' + p.id, parentId: 'root', title: p.name, contexts: ['selection'] }, ignoreError);
 }
 chrome.runtime.onInstalled.addListener(() => { buildMenus(); refreshIconCache(); });
 chrome.runtime.onStartup.addListener(() => { buildMenus(); refreshIconCache(); });
